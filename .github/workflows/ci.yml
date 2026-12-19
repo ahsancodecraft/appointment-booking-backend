@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: appointment_booking
+          POSTGRES_USER: appointment
+          POSTGRES_PASSWORD: appointment
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U appointment -d appointment_booking"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql
+      ENVIRONMENT: ci
+      JWT_SECRET_KEY: ci-test-secret-key-that-is-at-least-32-chars
+      RUN_POSTGRES_INTEGRATION_TESTS: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements-dev.txt
+      - run: alembic upgrade head
+      - run: pytest

@@ -1,2 +1,10 @@
-# appointment-booking-backend
-Production-grade FastAPI &amp; PostgreSQL Appointment Booking System with hexagonal architecture, JWT RBAC, UTC overlap &amp; FOR UPDATE locking, Alembic migrations, 22+ Pytest cases, GitHub Actions CI, and Docker/Render deployment.
+# Appointment Booking Backend
+
+Production-oriented FastAPI and PostgreSQL appointment booking API featuring
+JWT authentication, client/provider roles, recurring weekly availability,
+UTC-normalized scheduling, half-open conflict checks, and transaction-safe
+provider locking.
+
+See [docs/requirements.md](docs/requirements.md) for architecture, the ERD,
+setup and deployment instructions, and API routes. Start the local stack with
+`docker compose up --build`; run the test suite with `pytest`.
