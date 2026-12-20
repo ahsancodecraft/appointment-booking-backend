@@ -1,0 +1,25 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/availability"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "day_of_week": 0,
+      "start_hour": 9,
+      "end_hour": 17
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{providerToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () {
+        pm.response.to.have.status(201);
+      });
+    language: text/javascript
+order: 1000

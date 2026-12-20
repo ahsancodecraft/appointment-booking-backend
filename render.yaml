@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 services:
   - type: web
     name: appointment-booking-api
@@ -19,3 +20,14 @@ databases:
     plan: basic-256mb
     databaseName: appointment_booking
     user: appointment
+=======
+.git
+.github
+.pytest_cache
+__pycache__/
+*.py[cod]
+.env
+.env.*
+tests/
+*.md
+>>>>>>> main

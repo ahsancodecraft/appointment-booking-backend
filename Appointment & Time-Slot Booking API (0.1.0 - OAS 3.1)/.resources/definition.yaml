@@ -1,0 +1,8 @@
+$kind: collection
+description: Exact Swagger UI mirrored Postman Collection v2.1.0 for Appointment & Time-Slot Booking API. Supports Render Cloud and local Docker/Uvicorn environments with bearer auth variables and automated test assertions.
+variables:
+  baseUrl: https://appointment-booking-api.onrender.com
+  providerToken: ""
+  clientToken: ""
+  service_id: "1"
+  appointment_id: "1"

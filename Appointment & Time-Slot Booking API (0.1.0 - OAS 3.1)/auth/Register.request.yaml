@@ -1,0 +1,22 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "provider.demo@example.com",
+      "password": "ProviderPass123!",
+      "full_name": "Dr. Demo Provider",
+      "role": "PROVIDER"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status is 201 or 409', function () {
+        pm.expect(pm.response.code).to.be.oneOf([201, 409]);
+      });
+    language: text/javascript
+order: 1000

@@ -1,5 +1,6 @@
 services:
   db:
+<<<<<<< HEAD
     image: postgres:16
     environment:
       POSTGRES_DB: appointment_booking
@@ -11,11 +12,26 @@ services:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U appointment -d appointment_booking"]
+=======
+    image: postgres:16-alpine
+    container_name: appointment_booking_pg
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: appointment_booking_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - pgdata_appointment_booking:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d appointment_booking_db"]
+>>>>>>> main
       interval: 5s
       timeout: 5s
       retries: 10
 
   api:
+<<<<<<< HEAD
     build: .
     environment:
       DATABASE_URL: postgresql
@@ -29,3 +45,28 @@ services:
 
 volumes:
   postgres_data:
+=======
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: appointment_booking_api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://postgres:${POSTGRES_PASSWORD:-postgres}@db:5432/appointment_booking_db
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      PORT: "8000"
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8000/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  pgdata_appointment_booking:
+>>>>>>> main
