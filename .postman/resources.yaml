@@ -1,0 +1,7 @@
+# Use this workspace to collaborate
+workspace:
+  id: abfecc23-0aa9-44a2-81ee-ae5be220cc1d
+
+localResources:
+  collections:
+    - ../Appointment & Time-Slot Booking API (0.1.0 - OAS 3.1)

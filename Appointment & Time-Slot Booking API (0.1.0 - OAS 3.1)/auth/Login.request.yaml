@@ -1,0 +1,24 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "provider.demo@example.com",
+      "password": "ProviderPass123!"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 200', function () {
+        pm.response.to.have.status(200);
+      });
+      const body = pm.response.json();
+      if (body.access_token) {
+        pm.collectionVariables.set('providerToken', body.access_token);
+      }
+    language: text/javascript
+order: 2000

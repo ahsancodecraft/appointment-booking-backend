@@ -1,0 +1,28 @@
+$kind: http-request
+url: "{{baseUrl}}/api/v1/appointments"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "service_id": 1,
+      "start_time": "2026-12-28T10:00:00Z"
+    }
+auth:
+  type: bearer
+  credentials:
+    token: "{{clientToken}}"
+scripts:
+  - type: afterResponse
+    code: |-
+      pm.test('Status code is 201', function () {
+        pm.response.to.have.status(201);
+      });
+      const body = pm.response.json();
+      if (body.id) {
+        pm.collectionVariables.set('appointment_id', String(body.id));
+      }
+    language: text/javascript
+order: 1000

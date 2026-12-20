@@ -1,4 +1,16 @@
 .git
+<<<<<<< HEAD
+.venv
+.env
+.pytest_cache
+.ruff_cache
+__pycache__
+*.py[cod]
+tests
+docs
+requirements-dev.txt
+pyproject.toml
+=======
 .github
 .pytest_cache
 __pycache__/
@@ -7,3 +19,4 @@ __pycache__/
 .env.*
 tests/
 *.md
+>>>>>>> main

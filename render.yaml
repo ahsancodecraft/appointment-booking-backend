@@ -1,3 +1,26 @@
+<<<<<<< HEAD
+services:
+  - type: web
+    name: appointment-booking-api
+    runtime: docker
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: appointment-booking-db
+          property: connectionString
+      - key: JWT_SECRET_KEY
+        generateValue: true
+      - key: ENVIRONMENT
+        value: production
+
+databases:
+  - name: appointment-booking-db
+    plan: basic-256mb
+    databaseName: appointment_booking
+    user: appointment
+=======
 .git
 .github
 .pytest_cache
@@ -7,3 +30,4 @@ __pycache__/
 .env.*
 tests/
 *.md
+>>>>>>> main

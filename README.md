@@ -1,3 +1,15 @@
+<<<<<<< HEAD
+# Appointment Booking Backend
+
+Production-oriented FastAPI and PostgreSQL appointment booking API featuring
+JWT authentication, client/provider roles, recurring weekly availability,
+UTC-normalized scheduling, half-open conflict checks, and transaction-safe
+provider locking.
+
+See [docs/requirements.md](docs/requirements.md) for architecture, the ERD,
+setup and deployment instructions, and API routes. Start the local stack with
+`docker compose up --build`; run the test suite with `pytest`.
+=======
 # Appointment & Time-Slot Booking API
 
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.1.0%20(OAS%203.1)-009688?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
@@ -1578,3 +1590,4 @@ Endpoints verified against Swagger UI (`0.1.0 OAS 3.1`):
 3. **1:45–2:45 — Catalog & Availability:** Create a service (`POST /api/v1/services`), update it (`PATCH /api/v1/services/{service_id}`), and add weekly availability (`POST /api/v1/availability`).
 4. **2:45–3:45 — Booking & Conflict:** Book a UTC slot (`POST /api/v1/appointments` -> `201`), test overlapping booking (`409 Conflict`), and confirm naive datetime rejection (`422`).
 5. **3:45–5:00 — Cancellation, Rebook & ERD:** Cancel via `PATCH /api/v1/appointments/{appointment_id}/cancel`, rebook the freed slot, review `./docs/erd.png`, and show green Pytest / GitHub Actions CI.
+>>>>>>> main
